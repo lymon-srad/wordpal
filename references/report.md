@@ -53,7 +53,7 @@
 ## 第四步：下一步动作
 
 只读取 `report-stats.data.next_action.kind`：
-- `review_now` -> 引导用户进入 review
+- `review_now` -> 引导用户进入 learn
 - `learn_now` -> 引导用户进入 learn
 - `light_encouragement` -> 给轻量反馈，不强推任务
 

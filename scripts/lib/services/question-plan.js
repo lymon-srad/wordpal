@@ -179,93 +179,124 @@ const QUESTION_TYPE_CONSTRAINTS = {
     ],
   },
   R1: {
-    group: 'review',
+    group: 'learn',
     prompt_style: 'usage_judgment',
+    reveal_word_card: false,
     answer_expectation: 'judge_correctness_and_explain',
-    notes: ['keep true/false cases balanced over time'],
+    notes: [
+      'the target word appears in the sentence; do not show a separate word card',
+      'keep true/false cases balanced over time',
+    ],
   },
   R2: {
-    group: 'review',
+    group: 'learn',
     prompt_style: 'collocation_choice',
+    reveal_word_card: false,
     answer_expectation: 'pick_best_collocation_and_explain_briefly',
-    notes: ['wrong options should prefer common Chinglish phrasing'],
+    notes: [
+      'the target word appears in the question; do not show a separate word card',
+      'wrong options should prefer common Chinglish phrasing',
+    ],
   },
   R3: {
-    group: 'review',
+    group: 'learn',
     prompt_style: 'english_cloze',
+    reveal_word_card: false,
     answer_expectation: 'fill_the_target_word_into_the_blank',
     notes: [
+      'do not show the word card; revealing it would expose the answer',
       'context must be inferable from the sentence',
       'the blank must replace the target word exactly; do not blank out a different word',
       'surrounding context must make the target word uniquely inferable',
     ],
   },
   R4: {
-    group: 'review',
+    group: 'learn',
     prompt_style: 'reverse_semantic_clue',
+    reveal_word_card: false,
     answer_expectation: 'guess_the_word_from_synonym_antonym_or_concept',
     notes: [
+      'do not show the word card; the goal is unaided recall of the target word',
       'the clue should not point to multiple plausible words',
       'the clue must point uniquely to the target word; avoid clues that match multiple common words',
       'do not include the target word or its direct morphological variants in the clue',
     ],
   },
   R5: {
-    group: 'review',
+    group: 'learn',
     prompt_style: 'stepwise_word_detective',
+    reveal_word_card: false,
     answer_expectation: 'guess_the_word_progressively',
     notes: [
+      'do not show the word card; the goal is unaided recall of the target word',
       'reveal at most one new clue per turn',
       'first clue should be broad (category/domain), subsequent clues narrow down',
       'never reveal the word itself or its Chinese meaning as a clue',
     ],
   },
   R6: {
-    group: 'review',
+    group: 'learn',
     prompt_style: 'error_detection_and_fix',
+    reveal_word_card: false,
     answer_expectation: 'identify_and_correct_the_misuse',
     notes: [
+      'the target word appears in the sentence (misused); do not show a separate word card',
       'the error should feel natural rather than artificial',
       'the error must involve the target word specifically, not grammar of surrounding words',
       'the incorrect usage should be a plausible mistake, not an obvious error',
     ],
   },
   R7: {
-    group: 'review',
+    group: 'learn',
     prompt_style: 'vocabulary_upgrade',
+    reveal_word_card: false,
     answer_expectation: 'replace_basic_word_with_target_word',
     notes: [
+      'do not show the word card; the goal is to recall the target word from context',
       'reasonable synonyms can be accepted if they stay close to the target intent',
       'the basic expression should use a simpler synonym, not an unrelated word',
       'context must make the upgrade clearly beneficial, not just optional',
     ],
   },
   R8: {
-    group: 'review',
+    group: 'learn',
     prompt_style: 'spoken_scene_to_precise_word',
+    reveal_word_card: false,
     answer_expectation: 'name_the_precise_target_word',
-    notes: ['if the user gives a generic synonym, push toward the exact target word'],
+    notes: [
+      'do not show the word card; the goal is unaided recall of the target word',
+      'if the user gives a generic synonym, push toward the exact target word',
+    ],
   },
   R9: {
-    group: 'review',
+    group: 'learn',
     prompt_style: 'scene_based_sentence_writing',
+    reveal_word_card: true,
+    word_card_fields: WORD_CARD_DISPLAY_FIELDS,
     answer_expectation: 'write_one_original_sentence_with_target_word',
-    notes: ['feedback order should be strengths first, then corrections'],
+    notes: [
+      'show the word card before asking; this task tests usage and production, not recall of the word itself',
+      'feedback order should be strengths first, then corrections',
+    ],
   },
   R10: {
-    group: 'review',
+    group: 'learn',
     prompt_style: 'chinese_sentence_to_single_word',
+    reveal_word_card: false,
     answer_expectation: 'reply_with_target_word_only',
     notes: [
+      'do not show the word card; the goal is unaided recall of the target word',
       'do not provide answer options',
       'the Chinese sentence must uniquely point to the target word; avoid sentences where multiple English words could fit',
     ],
   },
   R11: {
-    group: 'review',
+    group: 'learn',
     prompt_style: 'definition_to_spelling',
+    reveal_word_card: false,
     answer_expectation: 'spell_the_target_word',
     notes: [
+      'do not show the word card; the goal is unaided recall and correct spelling',
       'Chinese clue should uniquely identify the word',
       'give only the Chinese definition, no extra English hints or context',
     ],
@@ -391,14 +422,6 @@ function buildQuestionPlan(input) {
     compact = false,
     reviewBands = REVIEW_BANDS,
   } = input;
-
-  if (mode === 'review' && itemType !== 'due') {
-    throw new AppError(
-      'INVALID_ARGUMENTS',
-      'review mode only supports --item-type due',
-      EXIT_CODES.INVALID_INPUT,
-    );
-  }
 
   if (itemType === 'pending' && status !== null) {
     throw new AppError(

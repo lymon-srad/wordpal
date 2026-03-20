@@ -19,7 +19,7 @@ const HELP_TEXT = `
 WordPal 题型规划脚本
 
 用法:
-  node question-plan.js --mode <learn|review> --word <word> --item-type <pending|due> [--status <0-7>] [--difficulty-level <I|II|III|IV|V>] [--last-type <N1..N7|R1..R11>] [--today YYYY-MM-DD] [--compact] [--workspace-dir <path>]
+  node question-plan.js --mode learn --word <word> --item-type <pending|due> [--status <0-7>] [--difficulty-level <I|II|III|IV|V>] [--last-type <N1..N7|R1..R11>] [--today YYYY-MM-DD] [--compact] [--workspace-dir <path>]
 
 输出:
   默认输出完整题型规划 JSON；使用 --compact 时仅输出热路径需要的最小字段。
@@ -56,7 +56,7 @@ function parseInput(argv = process.argv.slice(2)) {
 
   return {
     help: false,
-    mode: parseEnum(values.mode, '--mode', ['learn', 'review']),
+    mode: parseEnum(values.mode, '--mode', ['learn']),
     word,
     itemType: parseEnum(values['item-type'], '--item-type', ['pending', 'due']),
     status: typeof values.status === 'string'

@@ -62,7 +62,7 @@ node {baseDir}/scripts/push-plan.js
    - `schedule`：按 `registration.time`（HH:MM）构造 cron 表达式
    - `sessionTarget`：`”main”`
 
-3. 向用户说明注册结果（每个时间点对应的推送类型）。若用户不想启用推送，跳过本步骤并告知可手动进入 learn / review。
+3. 向用户说明注册结果（每个时间点对应的推送类型）。若用户不想启用推送，跳过本步骤并告知可手动进入 learn。
 
 4. 完成后提供下一步入口，例如：”要不要现在开始学一轮？”如果用户同意，进入 learn 流程。
 

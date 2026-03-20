@@ -10,11 +10,10 @@ WordPal 是一个嵌入在聊天入口中的英语学习 companion，住在你 a
 - `submit-answer.js`: 统一答题提交入口，返回评分结果与进度
 - `updater.js`: 依据事件推进状态并写入 FSRS 结果
 - `profile.js`: 读写基础学习配置（`user_profile`）
-- `push-plan.js`: 将 `push_times` 转换为 learn/review 注册计划
+- `push-plan.js`: 将 `push_times` 转换为 learn 注册计划
 - `question-plan.js`: 按难度、状态、上一题类型稳定选择题型
 - `session-context.js`: 聚合基础学习配置、今日进度、近期记忆摘要与 `learner_memory`
-- `session-summary.js`: 按 `op_id` 输出结构化学习/复习总结
-- `select-review.js`: 筛选到期复习词
+- `session-summary.js`: 按 `op_id` 输出结构化学习总结
 - `report-stats.js`: 输出总量、趋势与风险词统计
 - `validate-new-words.js`: 新词去重与合法性校验
 
@@ -89,7 +88,6 @@ LICENSE: [LICENSE](./LICENSE)（MIT）
 ├── references/
 │   ├── onboarding.md
 │   ├── learn.md
-│   ├── review.md
 │   └── report.md
 └── scripts/
     ├── next-question.js
@@ -102,7 +100,6 @@ LICENSE: [LICENSE](./LICENSE)（MIT）
     ├── updater.js
     ├── session-context.js
     ├── session-summary.js
-    ├── select-review.js
     ├── report-stats.js
     └── lib/
 ```
