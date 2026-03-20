@@ -35,7 +35,12 @@ function buildMemoryDigest(todayStr, memoryDir) {
     const dateStr = toIsoDate(date);
     const file = path.join(memoryDir, `${dateStr}.md`);
     if (!fs.existsSync(file)) continue;
-    const raw = fs.readFileSync(file, 'utf8');
+    let raw;
+    try {
+      raw = fs.readFileSync(file, 'utf8');
+    } catch (_) {
+      continue;
+    }
     const points = extractPoints(raw, 3);
     if (points.length === 0) continue;
     out.push({ date: dateStr, points });

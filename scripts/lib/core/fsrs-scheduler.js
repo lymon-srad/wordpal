@@ -1,4 +1,5 @@
 const { addDays, daysBetween } = require('../utils/date');
+const { AppError, EXIT_CODES } = require('../errors');
 
 const DEFAULT_RETENTION = 0.9;
 const DECAY = -0.5;
@@ -220,13 +221,13 @@ function scheduleFromReview(input) {
 
   const reviewDate = parseLocalDate(reviewDateStr);
   if (!reviewDate) {
-    throw new Error('invalid review date');
+    throw new AppError('INVALID_DATE', 'invalid review date', EXIT_CODES.INVALID_INPUT);
   }
 
   const card = normalizeSrs(existingSrs, legacyEntry, reviewDate);
   const grade = eventToGrade(event);
   if (!grade) {
-    throw new Error(`unsupported review event: ${String(event)}`);
+    throw new AppError('INVALID_EVENT', `unsupported review event: ${String(event)}`, EXIT_CODES.INVALID_INPUT);
   }
 
   let retrievability = 1;

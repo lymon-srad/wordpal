@@ -588,8 +588,8 @@ function createRepository(workspaceDir = DEFAULT_WORKSPACE_DIR) {
       } catch (error) {
         try {
           db.exec('ROLLBACK');
-        } catch (_) {
-          // Ignore rollback failures after a failed transaction.
+        } catch (rollbackErr) {
+          console.error('[vocab-db] rollback failed:', rollbackErr.message);
         }
         throw error;
       }

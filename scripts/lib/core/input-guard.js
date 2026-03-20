@@ -1,3 +1,5 @@
+const crypto = require('crypto');
+
 const SAFE_WORD_PATTERN = /^[a-z][a-z0-9'-]{0,63}$/;
 const HINT_TOKEN_PATTERN = /^[0-9a-f]{24}$/;
 const RESERVED_WORD_KEYS = new Set([
@@ -166,10 +168,15 @@ function validateEventTransition(input) {
   }
 }
 
+function deriveOpId(input) {
+  return crypto.createHash('sha256').update(input).digest('hex').slice(0, 24);
+}
+
 module.exports = {
   VALID_EVENTS,
   OP_ID_PATTERN,
   HINT_TOKEN_PATTERN,
+  deriveOpId,
   normalizeWord,
   isSafeWord,
   ensureSafeWord,
