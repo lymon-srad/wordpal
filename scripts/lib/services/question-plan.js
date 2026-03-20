@@ -4,7 +4,7 @@ const { AppError, EXIT_CODES } = require('../errors');
 const { DIFFICULTY_LEVELS } = require('./user-profile');
 
 const WORD_CARD_DISPLAY_FIELDS = ['单词', '音标', '词性', '中文释义'];
-const ALL_QUESTION_TYPES = ['N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11'];
+const ALL_QUESTION_TYPES = ['N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12'];
 const LEARN_PENDING_POOLS = {
   I: ['N1', 'N2', 'N3'],
   II: ['N1', 'N2', 'N3', 'N4'],
@@ -16,7 +16,7 @@ const LEARN_PENDING_POOLS = {
 const REVIEW_BANDS = [
   { key: 'status_1_2', statuses: [1, 2], types: ['R1', 'R2', 'R3', 'R4', 'R5'], fallbackKeys: ['status_3'] },
   { key: 'status_3', statuses: [3], types: ['R3', 'R4', 'R5', 'R6', 'R7', 'R8'], fallbackKeys: ['status_1_2', 'status_4_7'] },
-  { key: 'status_4_7', statuses: [4, 5, 6, 7], types: ['R6', 'R7', 'R8', 'R9', 'R10', 'R11'], fallbackKeys: ['status_3'] },
+  { key: 'status_4_7', statuses: [4, 5, 6, 7], types: ['R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12'], fallbackKeys: ['status_3'] },
 ];
 
 const QUESTION_TYPE_DETAILS = {
@@ -57,28 +57,28 @@ const QUESTION_TYPE_DETAILS = {
     description: '在多个搭配里选出最自然的目标词用法。',
   },
   R3: {
-    name: '英文填空',
-    description: '根据英文句子上下文，把目标词填进空格。',
+    name: '英文填空（带提示）',
+    description: '根据英文句子上下文和首字母+词长提示，把目标词填进空格。',
   },
   R4: {
-    name: '反向语义猜词',
-    description: '根据同义、反义或概念线索，猜出目标词。',
+    name: '语义线索选词',
+    description: '根据同义、反义或概念线索，从四个选项中选出目标词。',
   },
   R5: {
-    name: '递进线索猜词',
-    description: '按线索逐步追加的方式猜目标词。',
+    name: '三线索猜词',
+    description: '根据三条递进线索（第三条为首字母+词长）猜出目标词。',
   },
   R6: {
-    name: '用法纠错',
-    description: '识别句子里目标词的误用，并改正它。',
+    name: '单词纠错',
+    description: '找出句中被替换为形近/音近但不同义的错误词，给出正确的目标词。',
   },
   R7: {
     name: '词汇升级替换',
-    description: '把基础表达替换成更准确的目标词表达。',
+    description: '把基础表达替换成更准确的目标词表达（带首字母+词长提示）。',
   },
   R8: {
     name: '场景精准选词',
-    description: '根据口语化场景，回答最精确的目标词。',
+    description: '根据口语化场景，回答最精确的目标词（带首字母+词长提示）。',
   },
   R9: {
     name: '场景造句复现',
@@ -86,11 +86,15 @@ const QUESTION_TYPE_DETAILS = {
   },
   R10: {
     name: '中文句子回忆单词',
-    description: '根据中文句子线索，只回答目标词。',
+    description: '根据中文句子线索和首字母+词长提示，回答目标词。',
   },
   R11: {
     name: '中文释义拼写',
     description: '根据中文释义，完整拼出目标词。',
+  },
+  R12: {
+    name: '场景造句（无词卡）',
+    description: '根据场景提示，不看词卡，用目标词写一句原创英文句子。',
   },
 };
 
@@ -200,59 +204,65 @@ const QUESTION_TYPE_CONSTRAINTS = {
   },
   R3: {
     group: 'learn',
-    prompt_style: 'english_cloze',
+    prompt_style: 'english_cloze_with_hint',
     reveal_word_card: false,
     answer_expectation: 'fill_the_target_word_into_the_blank',
     notes: [
       'do not show the word card; revealing it would expose the answer',
+      'show a hint line after the blank sentence: first letter + word length (e.g. "提示：a_______ (7 letters)")',
       'context must be inferable from the sentence',
       'the blank must replace the target word exactly; do not blank out a different word',
-      'surrounding context must make the target word uniquely inferable',
+      'surrounding context plus the first-letter hint must make the target word uniquely inferable',
     ],
   },
   R4: {
     group: 'learn',
-    prompt_style: 'reverse_semantic_clue',
+    prompt_style: 'semantic_clue_multiple_choice',
     reveal_word_card: false,
-    answer_expectation: 'guess_the_word_from_synonym_antonym_or_concept',
+    answer_expectation: 'choose_the_target_word_from_four_options',
     notes: [
-      'do not show the word card; the goal is unaided recall of the target word',
-      'the clue should not point to multiple plausible words',
-      'the clue must point uniquely to the target word; avoid clues that match multiple common words',
-      'do not include the target word or its direct morphological variants in the clue',
+      'do not show the word card',
+      'present a synonym, antonym, or conceptual clue, then provide four word options',
+      'only one option should be the target word; distractors should be plausible but clearly different in meaning',
+      'correct answer position must vary across questions; do not always place it in option A',
+      'do not include the target word or its direct morphological variants in the clue text itself',
     ],
   },
   R5: {
     group: 'learn',
-    prompt_style: 'stepwise_word_detective',
+    prompt_style: 'triple_clue_word_guess',
     reveal_word_card: false,
-    answer_expectation: 'guess_the_word_progressively',
+    answer_expectation: 'guess_the_word_from_three_clues',
     notes: [
       'do not show the word card; the goal is unaided recall of the target word',
-      'reveal at most one new clue per turn',
-      'first clue should be broad (category/domain), subsequent clues narrow down',
+      'present exactly three clues at once in a single turn; do not use multi-turn interaction',
+      'clue 1: broad category or domain hint',
+      'clue 2: more specific semantic or usage hint that narrows down the answer',
+      'clue 3: first letter + word length (e.g. "首字母 a，共 7 个字母")',
       'never reveal the word itself or its Chinese meaning as a clue',
     ],
   },
   R6: {
     group: 'learn',
-    prompt_style: 'error_detection_and_fix',
+    prompt_style: 'lookalike_word_correction',
     reveal_word_card: false,
-    answer_expectation: 'identify_and_correct_the_misuse',
+    answer_expectation: 'identify_the_wrong_word_and_give_the_correct_one',
     notes: [
-      'the target word appears in the sentence (misused); do not show a separate word card',
-      'the error should feel natural rather than artificial',
-      'the error must involve the target word specifically, not grammar of surrounding words',
-      'the incorrect usage should be a plausible mistake, not an obvious error',
+      'do not show the word card',
+      'replace the target word in the sentence with a visually or phonetically similar but different-meaning word (e.g. inference → infertile, complement → compliment)',
+      'the rest of the sentence must be correct; only the swapped word is wrong',
+      'the impostor word should look or sound plausible in the sentence at first glance',
+      'the user must identify which word is wrong and provide the correct target word',
     ],
   },
   R7: {
     group: 'learn',
-    prompt_style: 'vocabulary_upgrade',
+    prompt_style: 'vocabulary_upgrade_with_hint',
     reveal_word_card: false,
     answer_expectation: 'replace_basic_word_with_target_word',
     notes: [
       'do not show the word card; the goal is to recall the target word from context',
+      'show a hint line after the sentence: first letter + word length (e.g. "提示：a_______ (7 letters)")',
       'reasonable synonyms can be accepted if they stay close to the target intent',
       'the basic expression should use a simpler synonym, not an unrelated word',
       'context must make the upgrade clearly beneficial, not just optional',
@@ -260,11 +270,12 @@ const QUESTION_TYPE_CONSTRAINTS = {
   },
   R8: {
     group: 'learn',
-    prompt_style: 'spoken_scene_to_precise_word',
+    prompt_style: 'spoken_scene_to_precise_word_with_hint',
     reveal_word_card: false,
     answer_expectation: 'name_the_precise_target_word',
     notes: [
-      'do not show the word card; the goal is unaided recall of the target word',
+      'do not show the word card; the goal is recall of the target word with minimal assistance',
+      'show a hint line after the scene: first letter + word length (e.g. "提示：a_______ (7 letters)")',
       'if the user gives a generic synonym, push toward the exact target word',
     ],
   },
@@ -281,12 +292,13 @@ const QUESTION_TYPE_CONSTRAINTS = {
   },
   R10: {
     group: 'learn',
-    prompt_style: 'chinese_sentence_to_single_word',
+    prompt_style: 'chinese_sentence_to_single_word_with_hint',
     reveal_word_card: false,
     answer_expectation: 'reply_with_target_word_only',
     notes: [
-      'do not show the word card; the goal is unaided recall of the target word',
+      'do not show the word card; the goal is recall of the target word with minimal assistance',
       'do not provide answer options',
+      'show a hint line after the sentence: first letter + word length (e.g. "提示：a_______ (7 letters)")',
       'the Chinese sentence must uniquely point to the target word; avoid sentences where multiple English words could fit',
     ],
   },
@@ -299,6 +311,17 @@ const QUESTION_TYPE_CONSTRAINTS = {
       'do not show the word card; the goal is unaided recall and correct spelling',
       'Chinese clue should uniquely identify the word',
       'give only the Chinese definition, no extra English hints or context',
+    ],
+  },
+  R12: {
+    group: 'learn',
+    prompt_style: 'scene_based_sentence_writing_no_card',
+    reveal_word_card: false,
+    answer_expectation: 'write_one_original_sentence_with_target_word',
+    notes: [
+      'do not show the word card; the user must recall meaning and usage from memory',
+      'provide only the target word and a scene description',
+      'feedback order should be strengths first, then corrections',
     ],
   },
 };
