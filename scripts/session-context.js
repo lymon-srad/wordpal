@@ -15,7 +15,7 @@ const DEFAULT_MAX_PENDING = 120;
 const HELP_TEXT = `
 WordPal session context script
 Usage:
-  node session-context.js --mode <learn|review|report> [--today YYYY-MM-DD] [--workspace-dir <path>] [--memory-dir <path>] [--max-due 120] [--max-pending 120]
+  node session-context.js --mode <learn|report> [--today YYYY-MM-DD] [--workspace-dir <path>] [--memory-dir <path>] [--max-due 120] [--max-pending 120]
 
 Output:
   Success prints { meta, data } JSON. data includes profile, progress, memory_digest, learner_memory, and mode-specific context.
@@ -43,7 +43,7 @@ function parseInput(argv = process.argv.slice(2)) {
 
   return {
     help: false,
-    mode: parseEnum(values.mode, '--mode', ['learn', 'review', 'report']),
+    mode: parseEnum(values.mode, '--mode', ['learn', 'report']),
     today: values.today ? parseDate(values.today, '--today', isValidDate) : formatLocalDate(),
     workspaceDir: values['workspace-dir']
       ? resolvePath(values['workspace-dir'], '--workspace-dir')

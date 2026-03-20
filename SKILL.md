@@ -1,6 +1,6 @@
 ---
 name: WordPal
-description: 嵌入在聊天入口中的定时学习 companion。学习英语词汇learn，复习功能review，查看词汇报告report。
+description: 嵌入在聊天入口中的定时学习 companion。学习英语词汇learn，查看词汇报告report。
 user-invocable: true
 metadata:
   openclaw:
@@ -17,15 +17,14 @@ metadata:
 - `{baseDir}` 由 OpenClaw 自动替换为本技能的实际安装路径
 
 ## 执行顺序
-1. 执行 `session-context.js --mode <learn|review|report>`：
+1. 执行 `session-context.js --mode <learn|report>`：
    - `profile_exists = false` → 读取 `references/onboarding.md` 引导onboarding初始化
    - `profile_exists = true` → `data.profile` 为用户画像唯一真值，继续流程
 2. 判断用户意图并路由：
    - learn（学习意图，或只输入 `/wordpal`）→ 读 `references/learn.md`
-   - review（复习意图）→ 读 `references/review.md`
    - report（报告意图）→ 读 `references/report.md`
 
-## 共享事件映射（learn/review 共用）
+## 共享事件映射
 - 答对 → `submit-answer.js --word "<word>" --event correct --last-reviewed <YYYY-MM-DD> [--op-id <op_id>]`
 - 答错 → 先调用 `show-hint.js --word "<word>"` 获取 `hint_token`，展示解析后按 B-3 子流程判定，**不直接提交**
 - 提示后记住 → `submit-answer.js --word "<word>" --event remembered_after_hint --hint-token <token> --last-reviewed <YYYY-MM-DD> [--op-id <op_id>]`
@@ -34,7 +33,7 @@ metadata:
 
 `<word>` 为当前题目单词，`<YYYY-MM-DD>` 为今日日期，`<op_id>` 来自 `next-question.js` 返回的 `data.stage.op_id`（可选）。
 `<token>` 来自 `show-hint.js` 返回的 `data.hint_token`，一次性有效；缺失时 submit-answer.js 返回 `HINT_TOKEN_REQUIRED` 错误。
-`remembered_after_hint` vs `wrong` 判定见 `learn.md` / `review.md`「阶段 B-3」。
+`remembered_after_hint` vs `wrong` 判定见 `learn.md`「阶段 B-3」。
 
 ## 脚本通用规则
 - 所有脚本前缀：`node {baseDir}/scripts/`

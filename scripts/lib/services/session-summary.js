@@ -118,7 +118,7 @@ function buildSessionSummary({ repo, mode, opIds, today, topRisk = 5 }) {
     mastered_words: masteredWords,
     risk_words: riskWords,
     next_review: summarizeNextReview(words),
-    remaining_due_count: mode === 'review' ? repo.countDueWords(today) : null,
+    remaining_due_count: repo.countDueWords(today),
     words,
   };
 }
