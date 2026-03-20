@@ -81,7 +81,6 @@ function buildSessionContext({ repo, today, mode, profileFile, memoryDir, maxDue
     profile_exists: profileExists,
     profile: {
       learning_goal: profile.learningGoal,
-      report_style: profile.reportStyle,
       difficulty_level: profile.difficultyLevel,
       daily_target: profile.dailyTarget,
     },
