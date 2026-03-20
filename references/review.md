@@ -8,9 +8,15 @@
 📘 WordPal · 复习模式
 🎯 目标：<learning_goal>
 📅 今日待复习：<due_count> 词
+
+今日词单：
+1. <word> — <中文释义>
+2. <word> — <中文释义>
+...
 ```
 
 数据来自 `session-context.js --mode review` 返回的 `data.profile` 和 `data.review`。
+词单遍历 `data.review.due_candidates`，按序编号输出每个 `word` 及其中文释义（由 agent 根据自身知识补全）。
 
 ## 执行顺序
 
