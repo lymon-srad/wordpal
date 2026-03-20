@@ -4,18 +4,14 @@ WordPal 是一个嵌入在聊天入口中的英语学习 companion，住在你 a
 
 ## 功能概览
 
-- `stage-word.js`: 新词进入 `pending_words`，避免直接污染正式词库
+- `session-context.js`: 聚合基础学习配置、今日进度、近期记忆摘要与 `learner_memory`
 - `next-question.js`: 统一出题入口，返回题型规划与题面约束
 - `show-hint.js`: 答错后生成一次性 hint_token，强制 B-3 解析流程在提交前完成
 - `submit-answer.js`: 统一答题提交入口，返回评分结果与进度
-- `updater.js`: 依据事件推进状态并写入 FSRS 结果
 - `profile.js`: 读写基础学习配置（`user_profile`）
 - `push-plan.js`: 将 `push_times` 转换为 learn 注册计划
-- `question-plan.js`: 按难度、状态、上一题类型稳定选择题型
-- `session-context.js`: 聚合基础学习配置、今日进度、近期记忆摘要与 `learner_memory`
 - `session-summary.js`: 按 `op_id` 输出结构化学习总结
 - `report-stats.js`: 输出总量、趋势与风险词统计
-- `validate-new-words.js`: 新词去重与合法性校验
 
 ## 安装说明
 
@@ -25,7 +21,7 @@ WordPal 是一个嵌入在聊天入口中的英语学习 companion，住在你 a
 - macOS / Linux / Windows
 - 如需通过 CLI 安装/发布：`clawhub`
 
-`node:sqlite` 为 Node 内置模块，本仓库通常不需要 `npm install` 即可运行。
+`node:sqlite` 为 Node 内置模块，本仓库无外部依赖，不需要 `npm install` 即可运行。
 
 ### 1. 通过 ClawHub 安装
 
@@ -47,15 +43,6 @@ clawhub install wordpal --workdir <your-workdir> --dir skills
 node --version
 ```
 
-### 3. 查看可用脚本
-
-```bash
-cd ~/.openclaw/skills/wordpal
-npm run
-```
-
-LICENSE: [LICENSE](./LICENSE)（MIT）
-
 ## 数据目录约定
 
 - 默认 workspace：`~/.openclaw/workspace/wordpal`
@@ -69,6 +56,7 @@ LICENSE: [LICENSE](./LICENSE)（MIT）
 
 ```text
 .
+├── package.json
 ├── README.md
 ├── SKILL.md
 ├── references/
@@ -79,13 +67,39 @@ LICENSE: [LICENSE](./LICENSE)（MIT）
     ├── next-question.js
     ├── profile.js
     ├── push-plan.js
-    ├── question-plan.js
-    ├── show-hint.js
-    ├── stage-word.js
-    ├── submit-answer.js
-    ├── updater.js
+    ├── report-stats.js
     ├── session-context.js
     ├── session-summary.js
-    ├── report-stats.js
+    ├── show-hint.js
+    ├── submit-answer.js
     └── lib/
+        ├── errors.js
+        ├── output.js
+        ├── cli/
+        │   └── helpers.js
+        ├── core/
+        │   ├── fsrs-scheduler.js
+        │   ├── input-guard.js
+        │   └── vocab-db.js
+        ├── services/
+        │   ├── learner-memory.js
+        │   ├── next-question.js
+        │   ├── push-plan.js
+        │   ├── question-plan.js
+        │   ├── report-stats.js
+        │   ├── select-review.js
+        │   ├── session-context.js
+        │   ├── session-summary.js
+        │   ├── show-hint.js
+        │   ├── stage-word.js
+        │   ├── submit-answer.js
+        │   ├── update-word.js
+        │   ├── user-profile.js
+        │   └── validate-new-words.js
+        └── utils/
+            └── date.js
 ```
+
+## License
+
+[MIT](./LICENSE)
