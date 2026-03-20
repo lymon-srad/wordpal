@@ -2,12 +2,12 @@
 
 ## Session 状态展示
 
-进入学习前，展示状态摘要（以下状态块必须完整输出，不可省略任何行）：
+进入学习前，展示状态摘要（以下状态块必须完整输出，）：
 
 ```
 📘 WordPal · 学习模式
-🎯 目标：<learning_goal>（如 TOEFL / CET6）
-📊 难度：<difficulty_level>（如 III）
+🎯 目标：<learning_goal>
+📊 难度：<difficulty_level>
 📅 今日进度：已学 <today_reviewed_count> / 目标 <daily_target> 词
 📋 本轮队列：<pending 数> 新词 + <due 数> 复习词
 ```
@@ -27,19 +27,9 @@
 5. 对 `queue_preview` 中已有词调用 `next-question.js`：
    - pending：`next-question.js --mode learn --item-type pending --word "<word>" --difficulty-level <I-V> [--last-type <Nk>]`
    - due：`next-question.js --mode learn --item-type due --word "<word>" --status <0-7> [--last-type <Rk>]`
-6. 读取 `data.question` 后，按下方"单题输出规范"的 A → B → C 流程出题。题面规则见"题型速查"。
+6. 读取 `data.question` 后，按下方"单题输出规范"的 A → B → C 流程出题。
 7. 每题反馈后记录题型编号，下一题传入 `--last-type`。
 8. 用户暂停或本轮结束时，收集所有 `op_id`，调用 `session-summary.js --mode learn --op-ids "<op1>,<op2>,..."`.
-
-## 题型速查
-
-- **N1 单词释义选择**：直接给目标词，4 选 1 中文/短义项，不额外提示
-- **N2 词卡同义词识别**：先展示词卡，再给 4 个简单英文同义/近义选项
-- **N3 英文语境猜义**：给一条含目标词的英文句子，让用户猜大意
-- **N4 场景选义**：先展示词卡，再判断目标词是否适合某个具体场景
-- **N5 固定搭配入门**：先展示词卡，再从多个搭配里选最自然的一项
-- **N6 词卡造句**：先展示词卡，再让用户用目标词写 1 句英文句子
-- **N7 场景翻译**：先展示词卡，再把中文场景翻成含目标词的英文句子
 
 ## 单题输出规范
 

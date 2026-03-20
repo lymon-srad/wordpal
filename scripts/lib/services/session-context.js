@@ -6,7 +6,6 @@ const { addDays, toIsoDate } = require('../utils/date');
 const { loadUserProfileFromFile, DEFAULT_PROFILE } = require('./user-profile');
 const { buildLearnerMemory } = require('./learner-memory');
 
-const REVIEW_CANDIDATE_CAP = 30;
 
 function extractPoints(raw, limit = 3) {
   const lines = raw.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
@@ -63,14 +62,11 @@ function buildSessionContext({ repo, today, mode, profileFile, memoryDir, maxDue
   const profile = dbEntry
     ? dbEntry
     : fileProfile?.profile ?? { ...DEFAULT_PROFILE };
-  const reviewCandidateLimit = Math.max(1, Math.min(maxDue, REVIEW_CANDIDATE_CAP));
   const queueLimit = mode === 'learn'
     ? Math.max(profile.dailyTarget, 1)
-    : (mode === 'review'
-      ? reviewCandidateLimit
-      : Math.max(profile.dailyTarget, maxDue, maxPending, 1));
+    : Math.max(profile.dailyTarget, maxDue, maxPending, 1);
   const pendingPreview = mode === 'learn' ? repo.listPendingWordsLimited(queueLimit) : [];
-  const duePreview = mode === 'learn' || mode === 'review'
+  const duePreview = mode === 'learn'
     ? repo.listDueWordsLimited(today, queueLimit)
     : [];
   const statusCounts = repo.countWordsByStatus();
@@ -137,19 +133,6 @@ function buildSessionContext({ repo, today, mode, profileFile, memoryDir, maxDue
         need_new_words: Math.max(0, profile.dailyTarget - queue.length),
       },
       queue_preview: toLearnQueuePreview(queue),
-    };
-  }
-
-  if (mode === 'review') {
-    data.review = {
-      due_count: dueCount,
-      first_due_date: duePreview.length > 0 ? duePreview[0].nextReview : null,
-      due_candidates: duePreview.slice(0, reviewCandidateLimit).map((item) => ({
-        word: item.word,
-        status: item.status,
-        last_reviewed: item.lastReviewed,
-        next_review: item.nextReview,
-      })),
     };
   }
 
