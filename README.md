@@ -1,6 +1,6 @@
 # WordPal
 
-WordPal 是一个嵌入在聊天入口中的英语学习 companion，住在你 agent 里的词汇伴练。它能读取近期 memory 个性化挑词，采用fsrs算法重复调度复习，题型也能随掌握度从认知到输出递进。
+WordPal 是一个嵌入在聊天入口中的英语学习 companion，住在你 agent 里的词汇伴练。它能读取近期 memory 个性化挑词，采用FSRS算法重复调度复习，题型也能随掌握度从认知到输出递进。
 
 ## 功能概览
 
@@ -54,17 +54,6 @@ cd ~/.openclaw/skills/wordpal
 npm run
 ```
 
-## 发布到 ClawHub
-
-```bash
-clawhub publish . \
-  --slug wordpal \
-  --name "WordPal" \
-  --version 0.2.0 \
-  --tags latest \
-  --changelog "Initial release"
-```
-
 LICENSE: [LICENSE](./LICENSE)（MIT）
 
 ## 数据目录约定
@@ -81,10 +70,7 @@ LICENSE: [LICENSE](./LICENSE)（MIT）
 ```text
 .
 ├── README.md
-├── CHANGELOG.md
 ├── SKILL.md
-├── docs/
-│   └── mindmap.png
 ├── references/
 │   ├── onboarding.md
 │   ├── learn.md

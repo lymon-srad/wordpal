@@ -1,6 +1,6 @@
 ---
 name: WordPal
-description: 嵌入在聊天入口中的定时学习 companion。学习英语词汇learn，查看词汇报告report。
+description: 嵌在聊天框的个性化英语学习 companion。结合你与龙虾的memory出词，学习英语词汇learn，查看词汇报告report。含17种多样题型，配合AI解析，覆盖多种词汇学习状态。使用FSRS算法计算复习周期，并通过corn定时推送学习提醒。
 user-invocable: true
 metadata:
   openclaw:

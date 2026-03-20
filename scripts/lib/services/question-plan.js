@@ -139,7 +139,7 @@ const QUESTION_TYPE_CONSTRAINTS = {
     answer_expectation: 'judge_if_the_word_fits_the_scene_with_a_brief_reason',
     notes: [
       'show the word card before asking',
-      'the scene should be short and concrete',
+      'the scene must be a short, concrete English sentence',
       'the user answer should stay brief: fit or not fit plus a short reason',
     ],
   },

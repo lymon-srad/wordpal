@@ -88,7 +88,6 @@ function buildLearnerMemory({ repo, today, memoryDigest }) {
     learning_performance: {
       frequent_error_words: buildFrequentErrorWords(repo, today),
       recently_confused_words: buildRecentlyConfusedWords(repo, today),
-      weak_collocation_types: [],
     },
     personal_context: {
       recent_context_digest: Array.isArray(memoryDigest)
@@ -97,8 +96,6 @@ function buildLearnerMemory({ repo, today, memoryDigest }) {
           points: Array.isArray(entry.points) ? entry.points.slice() : [],
         }))
         : [],
-      context_topics: [],
-      preferred_explanation_style: null,
     },
   };
 }

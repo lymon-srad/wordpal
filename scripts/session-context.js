@@ -78,7 +78,6 @@ function main() {
         repo,
         today: input.today,
         mode: input.mode,
-        profileFile: path.join(input.workspaceDir, 'user-profile.md'),
         memoryDir: input.memoryDir,
         maxDue: input.maxDue,
         maxPending: input.maxPending,

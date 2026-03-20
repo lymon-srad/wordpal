@@ -3,7 +3,7 @@ const path = require('path');
 
 const { parseLocalDate } = require('../core/fsrs-scheduler');
 const { addDays, toIsoDate } = require('../utils/date');
-const { loadUserProfileFromFile, DEFAULT_PROFILE } = require('./user-profile');
+const { DEFAULT_PROFILE } = require('./user-profile');
 const { buildLearnerMemory } = require('./learner-memory');
 
 
@@ -55,13 +55,10 @@ function toLearnQueuePreview(items) {
   }));
 }
 
-function buildSessionContext({ repo, today, mode, profileFile, memoryDir, maxDue, maxPending }) {
+function buildSessionContext({ repo, today, mode, memoryDir, maxDue, maxPending }) {
   const dbEntry = repo.getUserProfile();
-  const fileProfile = dbEntry ? null : loadUserProfileFromFile(profileFile);
-  const profileExists = !!dbEntry || !!fileProfile?.exists;
-  const profile = dbEntry
-    ? dbEntry
-    : fileProfile?.profile ?? { ...DEFAULT_PROFILE };
+  const profileExists = !!dbEntry;
+  const profile = dbEntry ?? { ...DEFAULT_PROFILE };
   const queueLimit = mode === 'learn'
     ? Math.max(profile.dailyTarget, 1)
     : Math.max(profile.dailyTarget, maxDue, maxPending, 1);

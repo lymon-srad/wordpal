@@ -157,7 +157,7 @@ function calcDue({ todayStr, days, todayDue, dueByDateRows, earliestDueDate }) {
 function buildNextAction({ todayDue, totalWords }) {
   if (todayDue > 0) {
     return {
-      kind: 'review_now',
+      kind: 'learn_now',
       reason: 'today_due>0',
     };
   }
