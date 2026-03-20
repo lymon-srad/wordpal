@@ -59,7 +59,6 @@ const USER_PROFILE_COLUMNS = `
   created,
   learning_goal,
   push_times,
-  report_style,
   difficulty_level,
   daily_target,
   updated_at
@@ -138,7 +137,6 @@ function initializeDatabase(db) {
         created TEXT,
         learning_goal TEXT NOT NULL,
         push_times TEXT NOT NULL,
-        report_style TEXT NOT NULL,
         difficulty_level TEXT NOT NULL,
         daily_target INTEGER NOT NULL,
         updated_at TEXT NOT NULL
@@ -246,7 +244,6 @@ function rowToUserProfileEntry(row) {
     created: row.created ?? null,
     learningGoal: row.learning_goal,
     pushTimes: row.push_times,
-    reportStyle: row.report_style,
     difficultyLevel: row.difficulty_level,
     dailyTarget: row.daily_target,
     updatedAt: row.updated_at,
@@ -319,7 +316,6 @@ function normalizeUserProfileRecord(record) {
     created: record.created ?? null,
     learning_goal: record.learningGoal,
     push_times: record.pushTimes,
-    report_style: record.reportStyle,
     difficulty_level: record.difficultyLevel,
     daily_target: record.dailyTarget,
     updated_at: record.updatedAt,
@@ -482,7 +478,6 @@ function createRepository(workspaceDir = DEFAULT_WORKSPACE_DIR) {
         created,
         learning_goal,
         push_times,
-        report_style,
         difficulty_level,
         daily_target,
         updated_at
@@ -491,7 +486,6 @@ function createRepository(workspaceDir = DEFAULT_WORKSPACE_DIR) {
         $created,
         $learning_goal,
         $push_times,
-        $report_style,
         $difficulty_level,
         $daily_target,
         $updated_at
@@ -500,7 +494,6 @@ function createRepository(workspaceDir = DEFAULT_WORKSPACE_DIR) {
         created = excluded.created,
         learning_goal = excluded.learning_goal,
         push_times = excluded.push_times,
-        report_style = excluded.report_style,
         difficulty_level = excluded.difficulty_level,
         daily_target = excluded.daily_target,
         updated_at = excluded.updated_at

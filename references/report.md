@@ -3,19 +3,6 @@
 学习报告统一采用「脚本算事实 + LLM 做解读」：
 先读取 `session-context.js` 的记忆摘要、基础配置与 `learner_memory`，再读取 `report-stats.js` 的统计 JSON，最后基于这些事实生成个性化报告。
 
----
-
-## 第零步：风格识别与持久化（先做）
-
-`session-context.js --mode report` 已由主协议先执行，可直接读取 `data.profile.report_style`：
-- 允许值：`MIXED | EXAM | LIFE`
-- 缺失或非法值：按 `MIXED` 处理
-
-若用户在本次对话明确提出切换风格，先调用 `profile.js set --report-style ...`，再继续后续步骤：
-- 「偏备考」「考试导向」「考试模式」→ `EXAM`
-- 「偏生活」「场景导向」「生活模式」→ `LIFE`
-- 「混合」「都要」「双视角」→ `MIXED`
-
 读取已拿到的 `data.learner_memory`、兼容字段 `data.memory_digest` 与最新 `data.profile.learning_goal`，作为个性化洞察的事实来源。
 
 ---
@@ -45,7 +32,6 @@
 - `session-context.data.learner_memory`
 - `session-context.data.memory_digest`
 - `session-context.data.profile.learning_goal`
-- `session-context.data.profile.report_style`
 - `report-stats.data.totals`
 - `report-stats.data.due`
 - `report-stats.data.trend_7d`
@@ -75,6 +61,5 @@
 
 ## LLM 责任
 
-- 只负责 `report_style` 的自然语言映射与个性化解读
-- 只使用脚本给出的事实层字段
+- 只使用脚本给出的事实层字段进行个性化解读
 - 不自行计算统计数字、趋势或复习间隔
