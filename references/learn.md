@@ -20,7 +20,7 @@
 2. 若 `queue_preview` 为空且 `need_new_words <= 0`，结束本轮。
 3. 按 `daily_target` 上限逐题推进：先消费 `queue_preview`，不足时补新词。
 4. 补新词（仅 `need_new_words > 0` 时）：
-   - 按 `learning_goal + difficulty_level + learner_memory.personal_context.recent_context_digest` 生成 **1 个**新词候选；兼容旧实现时可继续回退到 `memory_digest`。难度等级表示在 `learning_goal` 词汇范围内的难度梯度：I=高频易记，II=较高频，III=中频，IV=较低频，V=低频难记
+   - **由 LLM 凭自身词汇知识生成 1 个新词候选**，不是从数据库取词，也不需要用户提供。选词依据：`learning_goal + difficulty_level + learner_memory.personal_context.recent_context_digest`；兼容旧实现时可继续回退到 `memory_digest`。难度等级表示在 `learning_goal` 词汇范围内的难度梯度：I=高频易记，II=较高频，III=中频，IV=较低频，V=低频难记
    - 调用 `next-question.js --mode learn --item-type pending --word "<word>" --difficulty-level <I-V> --validate [--last-type <Qk>]`
    - 若 `WORD_REJECTED` 且 `details.reason` 为 `exists_pending`：视为该词已就绪，直接用该词出题，**不重新生成**
    - 若 `WORD_REJECTED` 且 `details.reason` 为其他（`duplicate_in_input` / `unsafe_word` / `exists_mastered` / `exists_active`）：重新生成新词候选并重试

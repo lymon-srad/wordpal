@@ -18,11 +18,11 @@ metadata:
 
 ## 执行顺序
 1. 执行 `session-context.js --mode <learn|report>`：
-   - `profile_exists = false` → 读取 `references/onboarding.md` 引导onboarding初始化
-   - `profile_exists = true` → `data.profile` 为用户画像唯一真值，继续流程
+   - `profile_exists = false` → 读取 `references/onboarding.md` 引导 onboarding 初始化；onboarding 完成后**回到步骤 1 重新执行 session-context.js**
+   - `profile_exists = true` → `data.profile` 为用户画像唯一真值，进入步骤 2
 2. 判断用户意图并路由：
-   - learn（学习意图，或只输入 `/wordpal`）→ 读 `references/learn.md`
-   - report（报告意图）→ 读 `references/report.md`
+   - learn（学习意图，或只输入 `/wordpal`）→ 读 `references/learn.md` 并按其流程执行
+   - report（报告意图）→ 读 `references/report.md` 并按其流程执行
 
 ## 事件映射
 - 答对 → `submit-answer.js --word "<word>" --event correct --last-reviewed <YYYY-MM-DD> [--op-id <op_id>]`
@@ -43,3 +43,5 @@ metadata:
 ## 禁止项
 - 不要直接操作 SQLite 词库文件或输出内部表快照。
 - 不要跳过脚本直接改词条。
+- 不要安装额外 npm 依赖（如 better-sqlite3 等），所有功能均通过现有脚本完成。
+- 新词由 LLM 自身词汇知识生成，不要试图从数据库查找可学单词。

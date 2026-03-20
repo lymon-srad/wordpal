@@ -57,14 +57,26 @@ node {baseDir}/scripts/profile.js set \
 node {baseDir}/scripts/push-plan.js
 ```
 
-2. 对 `data.registrations` 中每条记录，用 `cron.add` 注册一个 main-session systemEvent 定时任务：
-   - `name` / `payload.text`：`registration.description`
-   - `schedule`：按 `registration.time`（HH:MM）构造 cron 表达式
-   - `sessionTarget`：`”main”`
+2. 对 `data.registrations` 中每条记录，用 `openclaw cron add` 注册定时任务。将 `registration.time`（HH:MM）转为 cron 表达式，示例：
+
+```bash
+openclaw cron add \
+  --name “WordPal 学习推送” \
+  --cron “0 10 * * *” \
+  --session isolated \
+  --message “[WordPal:type=learn] WordPal 学习推送” \
+  --light-context
+```
+
+   - `--name`：使用 `registration.title`
+   - `--cron`：根据 `registration.time` 构造，如 10:00 → `”0 10 * * *”`（注意参数名是 `--cron`，不是 `--schedule`）
+   - `--message`：使用 `registration.description`
+   - `--session isolated --light-context`：固定使用
+   - 投递参数（`--channel`、`--to`、`--announce`、`--no-deliver`）：根据当前平台和用户场景自行判断，可通过 `openclaw cron add --help` 查看可用选项
 
 3. 向用户说明注册结果（每个时间点对应的推送类型）。若用户不想启用推送，跳过本步骤并告知可手动进入 learn。
 
-4. 完成后提供下一步入口，例如：”要不要现在开始学一轮？”如果用户同意，进入 learn 流程。
+4. 完成后提供下一步入口，例如：”要不要现在开始学一轮？”如果用户同意，读取 `references/learn.md` 并按其流程执行。
 
 ---
 
