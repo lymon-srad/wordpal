@@ -24,7 +24,7 @@ metadata:
    - learn（学习意图，或只输入 `/wordpal`）→ 读 `references/learn.md`
    - report（报告意图）→ 读 `references/report.md`
 
-## 共享事件映射
+## 事件映射
 - 答对 → `submit-answer.js --word "<word>" --event correct --last-reviewed <YYYY-MM-DD> [--op-id <op_id>]`
 - 答错 → 先调用 `show-hint.js --word "<word>"` 获取 `hint_token`，展示解析后按 B-3 子流程判定，**不直接提交**
 - 提示后记住 → `submit-answer.js --word "<word>" --event remembered_after_hint --hint-token <token> --last-reviewed <YYYY-MM-DD> [--op-id <op_id>]`

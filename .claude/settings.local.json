@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node scripts/session-context.js --mode learn)",
+      "Bash(node scripts/session-context.js --mode review)",
+      "Bash(node scripts/session-context.js --mode report)",
+      "Bash(git checkout:*)"
+    ]
+  }
+}
