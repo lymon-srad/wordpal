@@ -68,7 +68,7 @@ submit-answer.js 返回后展示：
 [解析] 仅 correct 时可补充扩展用法（可选，1 句）
 [词卡] 仅 correct 且阶段 A 未展示时补充
 [状态] <status_emoji>（status N）| 下次复习：<next_review>
-[进度] <已完成数> / <总数>
+[进度] <today_count> / <daily_target>
 ```
 
 下一题衔接规则：
