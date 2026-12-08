@@ -59,6 +59,8 @@ node --version
 ├── package.json
 ├── README.md
 ├── SKILL.md
+├── docs/
+│   └── PRD_WordPal产品需求文档.md
 ├── references/
 │   ├── onboarding.md
 │   ├── learn.md
