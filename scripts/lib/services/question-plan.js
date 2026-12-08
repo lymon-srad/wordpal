@@ -139,8 +139,10 @@ const QUESTION_TYPE_CONSTRAINTS = {
     answer_expectation: 'judge_if_the_word_fits_the_scene_with_a_brief_reason',
     notes: [
       'show the word card before asking',
-      'the scene must be a short, concrete English sentence',
-      'the user answer should stay brief: fit or not fit plus a short reason',
+      'the scene must be a short, concrete English sentence that uses the target word in context',
+      'ask exactly one yes/no question: "Does this word fit this scene? Why or why not?"',
+      'do NOT present options (no A/B/C/D); this is a fit-judgment question, not a multiple-choice question',
+      'the user answers with: fits / does not fit + one short reason',
     ],
   },
   Q5: {
